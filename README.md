@@ -18,6 +18,18 @@ The macOS CI artifact is an unsigned development build. Gatekeeper may block it 
 
 The Android CI artifact is a debug-signed App Bundle for build validation, not a Play Store submission. A Play release still needs a production upload key managed outside the repository, final launcher artwork and store assets, device testing, and Play Console review. New Google Play submissions currently need to target Android 16 (API 36) or higher.
 
+### Android device QA
+
+Download the `PHASELINE-Android-QA-APK-…` artifact from a successful Actions run, extract the ZIP, and install `PHASELINE-QA.apk` on an Android 7.0+ ARM64 phone or x86-64 emulator. You can also use `adb install -r PHASELINE-QA.apk` with USB debugging enabled. The QA package uses a separate app ID so it cannot overwrite the future Play app or its save. CI may use a fresh debug key on each run; if Android rejects an update because the signatures differ, uninstall **PHASELINE QA** first (which clears QA progress) or use a clean emulator.
+
+Device smoke checklist:
+
+1. Cold-launch in portrait and try a narrow screen. Confirm the full board and action buttons fit or can be reached.
+2. Tap a relay, send an unsolved pulse, reset, then solve a puzzle and advance. Confirm each tap fires once and the move count resets.
+3. Put the app in the background, relaunch it, and confirm unlocked progress is retained. Repeat with airplane mode on.
+
+Use the AAB track for a future Play upload, after adding the production key and completing Play Console setup. Do not upload the QA APK to Play.
+
 ## First-release target
 
 - 30 handcrafted puzzles across three chapters
